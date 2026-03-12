@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - Dog Hotel Hong Kong</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+<div class="container nav-container">
+
+<div class="logo">
+<img src="images/logo.png" alt="Loving Homes Logo">
+<span id="logoText">Loving Homes</span>
+</div>
+
+<div class="nav-right">
+
+<div class="nav-links">
+<a href="index.html" id="navHome">Home</a>
+<a href="about.html" id="navAbout">About</a>
+<a href="services.html" id="navServices">Services</a>
+<a href="contact.html" id="navContact">Contact</a>
+</div>
+
+<div class="tools">
+<button onclick="changeLang()">🌐</button>
+<button onclick="increaseFont()">A+</button>
+<button onclick="decreaseFont()">A-</button>
+<button onclick="speakSelectedText()">🔊</button>
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- Hero Section -->
+<div class="hero">
+<div class="container">
+
+<h1 id="siteTitle">Loving Homes</h1>
+<p id="heroText">Dog Hotel in Hong Kong</p>
+
+<div class="buttons">
+<span class="btn" id="contactBtn">Contact Us</span>
+<span class="btn btn-dark" id="packagesBtn">Packages</span>
+</div>
+
+</div>
+</div>
+
+
+<!-- Facilities Section -->
+<div class="section">
+<div class="container">
+
+<h2 id="facTitle">Our Facilities</h2>
+
+<div class="facilities">
+
+<div class="facility">
+<h3 id="groomTitle">Grooming Salon</h3>
+<p id="groomText">
+Professional grooming services including bathing, nail trimming,
+fur styling and hygiene care for your dog by trained specialists.
+</p>
+</div>
+
+<div class="facility">
+<h3 id="heatTitle">Heated Floors</h3>
+<p id="heatText">
+Comfortable rooms with heated floors to keep dogs warm and relaxed,
+especially during colder days.
+</p>
+</div>
+
+<div class="facility">
+<h3 id="pickupTitle">Pickup Service</h3>
+<p id="pickupText">
+We provide free pickup and drop-off transportation so your pet
+can travel safely to and from the hotel.
+</p>
+</div>
+
+<div class="facility">
+<h3 id="outdoorTitle">Outdoor Pastures</h3>
+<p id="outdoorText">
+Large outdoor play areas where dogs can run freely,
+exercise and socialize in a safe environment.
+</p>
+</div>
+
+<div class="facility">
+<h3 id="vetTitle">24/7 Vet</h3>
+<p id="vetText">
+Veterinary care available all day to ensure the safety
+and health of every dog staying at Loving Homes.
+</p>
+</div>
+
+<div class="facility">
+<h3 id="playTitle">Indoor Play</h3>
+<p id="playText">
+Indoor play rooms designed for fun activities and games
+when the weather outside is not suitable.
+</p>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<!-- Gallery -->
+<div class="section gray">
+<div class="container">
+
+<h2 id="galleryTitle">Photo Gallery</h2>
+
+<div class="gallery">
+<img src="images/luxury-room.jpg" alt="">
+<img src="images/play-area.jpg" alt="">
+<img src="images/outdoor.jpg" alt="">
+<img src="images/hero-dog.jpg" alt="">
+</div>
+
+</div>
+</div>
+
+<script>
+
+// تلوين الصفحة الحالية في القائمة
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+            link.style.color = '#e67e22';
+            link.style.fontWeight = 'bold';
+        }
+    });
+});
+
+
+// صوت الكلب
+function playDogSound() {
+    var sound = new Audio("audio/dog-bark.mp3");
+    sound.play();
+}
+
+
+// تكبير وتصغير الخط
+let currentFontSize = 100;
+
+function increaseFont() {
+    currentFontSize += 10;
+    document.body.style.fontSize = currentFontSize + "%";
+}
+
+function decreaseFont() {
+
+    if(currentFontSize > 60){
+        currentFontSize -= 10;
+        document.body.style.fontSize = currentFontSize + "%";
+    }
+
+}
+
+
+// تغيير اللغة
+let currentLang = "en";
+
+function changeLang(){
+
+    if(currentLang === "en"){
+
+        document.body.dir = "rtl";
+
+        document.getElementById("siteTitle").innerText = "لوبينغ هومز";
+        document.getElementById("heroText").innerText = "فندق للكلاب في هونج كونج";
+
+        document.getElementById("navHome").innerText = "الرئيسية";
+        document.getElementById("navAbout").innerText = "من نحن";
+        document.getElementById("navServices").innerText = "خدماتنا";
+        document.getElementById("navContact").innerText = "اتصل بنا";
+
+        document.getElementById("contactBtn").innerText = "تواصل معنا";
+        document.getElementById("packagesBtn").innerText = "الباقات";
+
+        currentLang = "ar";
+
+    }else{
+
+        document.body.dir = "ltr";
+
+        document.getElementById("siteTitle").innerText = "Loving Homes";
+        document.getElementById("heroText").innerText = "Dog Hotel in Hong Kong";
+
+        document.getElementById("navHome").innerText = "Home";
+        document.getElementById("navAbout").innerText = "About";
+        document.getElementById("navServices").innerText = "Services";
+        document.getElementById("navContact").innerText = "Contact";
+
+        document.getElementById("contactBtn").innerText = "Contact Us";
+        document.getElementById("packagesBtn").innerText = "Packages";
+
+        currentLang = "en";
+    }
+
+}
+
+
+// قارئ النص الإنجليزي
+function speakSelectedText(){
+
+    if(currentLang !== "en"){
+        alert("Text reader works only in English");
+        return;
+    }
+
+    let text = window.getSelection().toString();
+
+    if(text.length === 0){
+        alert("Please select text first");
+        return;
+    }
+
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

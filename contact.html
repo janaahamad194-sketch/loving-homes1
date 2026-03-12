@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Loving Homes</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+    .contact-section {
+        padding: 50px 0;
+        text-align: center;
+    }
+    .contact-section h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    .contact-section p {
+        font-size: 1.1em;
+        color: #555;
+        margin-bottom: 40px;
+    }
+    .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        outline: none;
+    }
+    .contact-form button {
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        background-color: #ff7f50;
+        color: #fff;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .contact-form button:hover {
+        background-color: #ff5722;
+    }
+    .message {
+        margin-top: 10px;
+        font-weight: bold;
+        font-size: 1em;
+    }
+    .message.error {
+        color: #e74c3c;
+    }
+    .message.success {
+        color: #27ae60;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+<div class="container nav-container">
+<div class="logo">
+<img src="images/logo.png" alt="Loving Homes Logo">
+<span id="logoText">Loving Homes</span>
+</div>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html" id="navHome">Home</a>
+<a href="about.html" id="navAbout">About</a>
+<a href="services.html" id="navServices">Services</a>
+<a href="contact.html" id="navContact">Contact</a>
+</div>
+<div class="tools">
+<button onclick="changeLang()">🌐</button>
+<button onclick="increaseFont()">A+</button>
+<button onclick="decreaseFont()">A-</button>
+<button onclick="speakSelectedText()">🔊</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+<div class="container">
+<h1 id="siteTitle">Contact Us</h1>
+<p id="heroText">We care about your dog's comfort. Please book your spot!</p>
+</div>
+</div>
+
+<!-- Contact Form -->
+<div class="section contact-section">
+<div class="container">
+    <div class="contact-form" id="contactForm">
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="text" id="phone" placeholder="Your Phone">
+        <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+        <button onclick="submitForm()">Send Message</button>
+        <p class="message" id="formMessage"></p>
+    </div>
+</div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+<div class="container">
+<p>&copy; 2024 Loving Homes. All rights reserved. Hong Kong</p>
+</div>
+</div>
+
+<script>
+function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const formMessage = document.getElementById('formMessage');
+
+    // التحقق من الحقول الفارغة
+    if(name === '' || phone === '' || message === '') {
+        formMessage.textContent = "Please fill in all fields!";
+        formMessage.className = "message error";
+        return;
+    }
+
+    // التحقق من الاسم (لا يحتوي أرقام)
+    if(/\d/.test(name)) {
+        formMessage.textContent = "Name cannot contain numbers!";
+        formMessage.className = "message error";
+        return;
+    }
+
+    // التحقق من الهاتف (يحتوي فقط على أرقام)
+    if(/\D/.test(phone)) {
+        formMessage.textContent = "Phone must contain only numbers!";
+        formMessage.className = "message error";
+        return;
+    }
+
+    // إذا كل شيء صحيح
+    formMessage.textContent = "Message sent successfully! Thank you!";
+    formMessage.className = "message success";
+
+    // تشغيل صوت الكلب
+    const audio = new Audio('audio/dog-bark.mp3');
+    audio.play();
+
+    // مسح الحقول بعد ثانيتين
+    setTimeout(() => {
+        document.getElementById('name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('message').value = '';
+    }, 2000);
+}
+</script>
+
+<script>
+
+// تلوين الصفحة الحالية في القائمة
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+            link.style.color = '#e67e22';
+            link.style.fontWeight = 'bold';
+        }
+    });
+});
+
+
+// صوت الكلب
+function playDogSound() {
+    var sound = new Audio("audio/dog-bark.mp3");
+    sound.play();
+}
+
+
+// تكبير وتصغير الخط
+let currentFontSize = 100;
+
+function increaseFont() {
+    currentFontSize += 10;
+    document.body.style.fontSize = currentFontSize + "%";
+}
+
+function decreaseFont() {
+
+    if(currentFontSize > 60){
+        currentFontSize -= 10;
+        document.body.style.fontSize = currentFontSize + "%";
+    }
+
+}
+
+
+// تغيير اللغة
+let currentLang = "en";
+
+function changeLang(){
+
+    if(currentLang === "en"){
+
+        document.body.dir = "rtl";
+
+        document.getElementById("siteTitle").innerText = "لوبينغ هومز";
+        document.getElementById("heroText").innerText = "فندق للكلاب في هونج كونج";
+
+        document.getElementById("navHome").innerText = "الرئيسية";
+        document.getElementById("navAbout").innerText = "من نحن";
+        document.getElementById("navServices").innerText = "خدماتنا";
+        document.getElementById("navContact").innerText = "اتصل بنا";
+
+        document.getElementById("contactBtn").innerText = "تواصل معنا";
+        document.getElementById("packagesBtn").innerText = "الباقات";
+
+        currentLang = "ar";
+
+    }else{
+
+        document.body.dir = "ltr";
+
+        document.getElementById("siteTitle").innerText = "Loving Homes";
+        document.getElementById("heroText").innerText = "Dog Hotel in Hong Kong";
+
+        document.getElementById("navHome").innerText = "Home";
+        document.getElementById("navAbout").innerText = "About";
+        document.getElementById("navServices").innerText = "Services";
+        document.getElementById("navContact").innerText = "Contact";
+
+        document.getElementById("contactBtn").innerText = "Contact Us";
+        document.getElementById("packagesBtn").innerText = "Packages";
+
+        currentLang = "en";
+    }
+
+}
+
+
+// قارئ النص الإنجليزي
+function speakSelectedText(){
+
+    if(currentLang !== "en"){
+        alert("Text reader works only in English");
+        return;
+    }
+
+    let text = window.getSelection().toString();
+
+    if(text.length === 0){
+        alert("Please select text first");
+        return;
+    }
+
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

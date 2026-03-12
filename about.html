@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Loving Homes</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+    /* Hero Background مظلل */
+    .hero-bg {
+        width: 100%;
+        padding: 60px 0;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hero-dog.jpg') center/cover no-repeat;
+        color: #fff;
+        text-align: center;
+    }
+
+    /* خدمات المربعات */
+    .services-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 30px;
+    }
+    .service-card {
+        flex: 1 1 calc(33.333% - 20px);
+        background-color: rgba(255,255,255,0.9);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        padding: 20px;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .service-card h3 {
+        margin-top: 0;
+        color: #333;
+    }
+    .service-card p {
+        color: #555;
+        line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+        .service-card {
+            flex: 1 1 calc(50% - 20px);
+        }
+    }
+    @media (max-width: 600px) {
+        .service-card {
+            flex: 1 1 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+<div class="container nav-container">
+
+<div class="logo">
+<img src="images/logo.png" alt="Loving Homes Logo">
+<span id="logoText">Loving Homes</span>
+</div>
+
+<div class="nav-right">
+
+<div class="nav-links">
+<a href="index.html" id="navHome">Home</a>
+<a href="about.html" id="navAbout">About</a>
+<a href="services.html" id="navServices">Services</a>
+<a href="contact.html" id="navContact">Contact</a>
+</div>
+
+<div class="tools">
+<button onclick="changeLang()">🌐</button>
+<button onclick="increaseFont()">A+</button>
+<button onclick="decreaseFont()">A-</button>
+<button onclick="speakSelectedText()">🔊</button>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- Hero Background -->
+<div class="hero-bg">
+    <h1 id="siteTitle">About Loving Homes</h1>
+    <p id="heroText">Providing top-notch care and comfort for your beloved pets</p>
+</div>
+
+<!-- Services Section -->
+<div class="section">
+<div class="container">
+
+<div class="services-grid">
+    <div class="service-card">
+        <h3 id="groomTitle">Grooming Salon & Spa</h3>
+        <p id="groomText">Professional grooming including bathing, nail trimming, fur styling, and spa treatments to keep your dog clean and happy.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="heatTitle">Heated/Chilled Rooms</h3>
+        <p id="heatText">Comfortable rooms with temperature-controlled floors and entertainment to ensure your dog relaxes in all seasons.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="pickupTitle">Pickup & Drop-off Service</h3>
+        <p id="pickupText">Safe and convenient transportation for your pet to and from Loving Homes, fully supervised by our staff.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="outdoorTitle">Outdoor Pastures</h3>
+        <p id="outdoorText">Large safe outdoor areas where dogs can exercise, socialize, and enjoy fresh air under careful supervision.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="vetTitle">24/7 Veterinary Care</h3>
+        <p id="vetText">Professional veterinary services available at all times to monitor and maintain your dog's health and safety.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="playTitle">Indoor Play Barn</h3>
+        <p id="playText">Spacious indoor playrooms for fun activities and games when the weather outside is not suitable for outdoor play.</p>
+    </div>
+</div>
+
+<!-- Video -->
+<div class="about-video" style="margin-top:40px; text-align:center;">
+    <video width="500" controls>
+        <source src="images/dog.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+<div class="container">
+<p id="footerText">
+© 2024 Loving Homes. All rights reserved. Hong Kong
+</p>
+</div>
+</div>
+
+<script>
+
+// تلوين الصفحة الحالية في القائمة
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+            link.style.color = '#e67e22';
+            link.style.fontWeight = 'bold';
+        }
+    });
+});
+
+
+// صوت الكلب
+function playDogSound() {
+    var sound = new Audio("audio/dog-bark.mp3");
+    sound.play();
+}
+
+
+// تكبير وتصغير الخط
+let currentFontSize = 100;
+
+function increaseFont() {
+    currentFontSize += 10;
+    document.body.style.fontSize = currentFontSize + "%";
+}
+
+function decreaseFont() {
+
+    if(currentFontSize > 60){
+        currentFontSize -= 10;
+        document.body.style.fontSize = currentFontSize + "%";
+    }
+
+}
+
+
+// تغيير اللغة
+let currentLang = "en";
+
+function changeLang(){
+
+    if(currentLang === "en"){
+
+        document.body.dir = "rtl";
+
+        document.getElementById("siteTitle").innerText = "لوبينغ هومز";
+        document.getElementById("heroText").innerText = "فندق للكلاب في هونج كونج";
+
+        document.getElementById("navHome").innerText = "الرئيسية";
+        document.getElementById("navAbout").innerText = "من نحن";
+        document.getElementById("navServices").innerText = "خدماتنا";
+        document.getElementById("navContact").innerText = "اتصل بنا";
+
+        document.getElementById("contactBtn").innerText = "تواصل معنا";
+        document.getElementById("packagesBtn").innerText = "الباقات";
+
+        currentLang = "ar";
+
+    }else{
+
+        document.body.dir = "ltr";
+
+        document.getElementById("siteTitle").innerText = "Loving Homes";
+        document.getElementById("heroText").innerText = "Dog Hotel in Hong Kong";
+
+        document.getElementById("navHome").innerText = "Home";
+        document.getElementById("navAbout").innerText = "About";
+        document.getElementById("navServices").innerText = "Services";
+        document.getElementById("navContact").innerText = "Contact";
+
+        document.getElementById("contactBtn").innerText = "Contact Us";
+        document.getElementById("packagesBtn").innerText = "Packages";
+
+        currentLang = "en";
+    }
+
+}
+
+
+// قارئ النص الإنجليزي
+function speakSelectedText(){
+
+    if(currentLang !== "en"){
+        alert("Text reader works only in English");
+        return;
+    }
+
+    let text = window.getSelection().toString();
+
+    if(text.length === 0){
+        alert("Please select text first");
+        return;
+    }
+
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
